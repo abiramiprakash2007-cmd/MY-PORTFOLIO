@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight, FileText } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { triggerButtonRipple } from './InteractivePrimitives';
 
 interface NavbarProps {
   onOpenResume: () => void;
@@ -8,6 +8,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
@@ -21,11 +22,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   ];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 25);
+    let rafId = 0;
+    const updateOnScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 24);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+      setScrollProgress(ratio);
 
       const sections = navLinks.map((link) => document.getElementById(link.id));
-      const scrollPosition = window.scrollY + 200;
+      const scrollPosition = y + 220;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
@@ -36,8 +43,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateOnScroll);
+    };
+
+    updateOnScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -49,78 +65,76 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     }
   };
 
-  const scrollToProjects = () => {
+  const scrollToProjects = (e: React.MouseEvent<HTMLButtonElement>) => {
+    triggerButtonRipple(e);
     const el = document.getElementById('projects');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <nav
-      className={`sticky top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`sticky top-0 left-0 right-0 z-40 transition-all duration-300 no-print ${
         isScrolled
-          ? 'bg-[#171719]/95 backdrop-blur-md border-b border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.6)]'
-          : 'bg-[#171719] border-b border-white/5'
+          ? 'bg-[#07090D]/85 backdrop-blur-xl border-b border-[#39FF88]/25 shadow-[0_8px_32px_rgba(0,0,0,0.8),0_0_24px_rgba(40,123,255,0.14)]'
+          : 'bg-[#07090D]/60 backdrop-blur-md border-b border-white/10'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3 sm:gap-6 lg:gap-8">
         
-        {/* Left: ABIRAMI */}
+        {/* Zone 1: Wordmark */}
         <a
           href="#home"
-          className="text-lg sm:text-xl font-extrabold tracking-tight text-[#F8F4F7] hover:text-[#F35A9D] transition-colors whitespace-nowrap shrink-0 flex items-center gap-2"
+          onClick={(e) => handleLinkClick(e, '#home')}
+          className="text-xs sm:text-sm lg:text-base font-extrabold tracking-[0.12em] sm:tracking-[0.16em] uppercase text-[#F5F7FA] hover:text-[#39FF88] transition-colors whitespace-nowrap shrink-0 neon-text-green"
         >
-          <span className="w-2 h-2 rounded-full bg-[#F35A9D]" />
-          <span className="tracking-widest uppercase text-sm sm:text-base font-bold">ABIRAMI</span>
+          ABIRAMI PRAKASH
         </a>
 
-        {/* Centre: Home | About | Skills | Projects | Experience | Contact */}
-        <div className="hidden md:flex items-center gap-6 lg:gap-8 text-xs lg:text-sm font-medium text-[#B8B4C0]">
-          {navLinks.map((link, idx) => {
+        {/* Zone 2: Clean Single-Line Nav Links with Animated Neon Underline */}
+        <div className="hidden md:flex items-center gap-5 lg:gap-7 text-xs lg:text-sm font-medium text-[#A6ADBB]">
+          {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
-              <React.Fragment key={link.name}>
-                <a
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`hover:text-[#F8F4F7] transition-colors whitespace-nowrap py-1 relative ${
-                    isActive ? 'text-[#F8F4F7] font-semibold' : ''
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className={`relative py-2 whitespace-nowrap shrink-0 transition-colors duration-200 group ${
+                  isActive ? 'text-[#F5F7FA] font-semibold neon-text-blue' : 'hover:text-[#F5F7FA]'
+                }`}
+              >
+                <span>{link.name}</span>
+                <span
+                  className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-gradient-to-r from-[#39FF88] via-[#287BFF] to-[#F9F871] shadow-[0_0_12px_rgba(57,255,136,0.7)] transition-transform duration-300 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
-                >
-                  {link.name}
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#F35A9D] rounded-full" />
-                  )}
-                </a>
-                {idx < navLinks.length - 1 && (
-                  <span className="text-white/15 select-none hidden lg:inline">|</span>
-                )}
-              </React.Fragment>
+                />
+              </a>
             );
           })}
         </div>
 
-        {/* Right: Pink pill-shaped "View My Work" button + Resume button */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Actions + Mobile Drawer Toggle */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            onClick={onOpenResume}
+            className="btn-neon-secondary hidden sm:inline-flex items-center gap-1.5 px-3.5 lg:px-4 py-2 text-xs whitespace-nowrap shrink-0 cursor-pointer"
+            title="View Resume"
+          >
+            <FileText className="w-3.5 h-3.5 text-[#287BFF]" />
+            <span>Resume</span>
+          </button>
+
           <button
             onClick={scrollToProjects}
-            className="px-5 py-2.5 text-xs font-bold text-white bg-[#F35A9D] hover:bg-white hover:text-[#171719] rounded-full transition-all duration-200 shadow-[0_4px_16px_rgba(243,90,157,0.35)] hover:shadow-[0_6px_22px_rgba(255,255,255,0.4)] whitespace-nowrap cursor-pointer"
+            className="btn-neon-primary px-3.5 sm:px-5 py-2 text-[11px] sm:text-xs whitespace-nowrap shrink-0 cursor-pointer"
           >
             View My Work
           </button>
 
           <button
-            onClick={onOpenResume}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#F8F4F7] bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#F7BBD4]/40 rounded-full transition-all whitespace-nowrap cursor-pointer"
-            title="View Resume"
-          >
-            <FileText className="w-3.5 h-3.5 text-[#F7BBD4]" />
-            <span>Resume</span>
-          </button>
-
-          {/* Mobile menu button */}
-          <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-[#B8B4C0] hover:text-white bg-white/5 border border-white/10 cursor-pointer"
+            className="md:hidden p-2 rounded-xl text-[#A6ADBB] hover:text-[#F5F7FA] bg-[#0E131B] border border-[#287BFF]/35 hover:border-[#39FF88]/55 cursor-pointer transition-colors"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -129,30 +143,45 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
       </div>
 
-      {/* Mobile drawer */}
+      {/* Scroll Progress Indicator */}
+      <div className="h-[2px] w-full bg-white/5 overflow-hidden">
+        <div
+          className="h-full origin-left bg-gradient-to-r from-[#39FF88] via-[#287BFF] via-[#FF3158] to-[#F9F871] shadow-[0_0_10px_rgba(57,255,136,0.8)]"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#171719]/98 border-b border-white/10 px-5 pt-3 pb-6 shadow-2xl">
+        <div className="md:hidden bg-[#07090D]/95 backdrop-blur-xl border-b border-[#39FF88]/25 px-5 pt-3 pb-6 shadow-[0_20px_48px_rgba(0,0,0,0.9)]">
           <div className="flex flex-col space-y-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#B8B4C0] hover:text-white hover:bg-white/5 transition-colors flex items-center justify-between"
-              >
-                <span>{link.name}</span>
-                <ArrowRight className="w-4 h-4 text-[#F35A9D]" />
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center justify-between ${
+                    isActive
+                      ? 'bg-[#39FF88]/10 text-[#F5F7FA] border border-[#39FF88]/40'
+                      : 'text-[#A6ADBB] hover:text-[#F5F7FA] hover:bg-white/5'
+                  }`}
+                >
+                  <span>{link.name}</span>
+                  <ArrowRight className={`w-4 h-4 ${isActive ? 'text-[#39FF88]' : 'text-[#287BFF]'}`} />
+                </a>
+              );
+            })}
             <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenResume();
                 }}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#F8F4F7] bg-white/5 border border-white/15 rounded-full"
+                className="btn-neon-secondary w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs cursor-pointer"
               >
-                <FileText className="w-3.5 h-3.5 text-[#F7BBD4]" />
+                <FileText className="w-3.5 h-3.5 text-[#287BFF]" />
                 <span>View Resume</span>
               </button>
             </div>

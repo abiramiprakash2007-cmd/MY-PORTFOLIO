@@ -4,7 +4,7 @@ export interface Project {
   id: string;
   title: string;
   tagline: string;
-  category: 'AI & Computer Vision' | 'Security & Systems' | 'Social Good' | 'Hackathon';
+  category: 'AI & Computer Vision' | 'Security & Systems' | 'Social Good' | 'Hackathon' | 'Full-Stack & AI';
   status: ProjectStatus;
   statusColor: string;
   description: string;

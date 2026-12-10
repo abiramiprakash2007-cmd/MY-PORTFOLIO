@@ -10,7 +10,7 @@ export interface ProfessionalDevelopmentItem {
 }
 
 export const personalInfo = {
-  name: 'Abirami',
+  name: 'ABIRAMI PRAKASH',
   role: 'Aspiring AI Engineer | Computer Science & Engineering',
   specialization: 'Artificial Intelligence & Machine Learning',
   institution: 'REVA University',
@@ -263,36 +263,45 @@ export const projectsData: Project[] = [
       'Discrete Trigger → Geolocation Latency Engine → Emergency Dispatch Payload → SMS / Web Gateway Cascade',
   },
   {
-    id: 'resqnet',
-    title: 'ResQNet',
-    tagline: 'AI-Powered Smart Disaster Management Concept',
-    category: 'Social Good',
-    status: 'Proposed Idea',
-    statusColor: '#E0D4FC',
+    id: 'scholarsync',
+    title: 'ScholarSync',
+    tagline: 'AI-Powered Academic Resource Platform',
+    category: 'Full-Stack & AI',
+    status: 'Completed',
+    statusColor: '#F35A9D',
     description:
-      'AI-powered smart disaster management concept optimizing emergency resource allocation, hazard severity triage, and volunteer dispatch routing during natural catastrophes.',
+      'Developed a full-stack academic resource platform that helps students discover, explore, preview, bookmark, and download academic study materials. Integrated Google Gemini AI to generate summaries of academic resources, making learning and information retrieval easier.',
     fullOverview:
-      'ResQNet is an intelligent disaster relief architecture designed to eliminate logistical bottlenecks following floods, cyclones, and earthquakes. By structuring situational reports into a unified spatial triage matrix, the system algorithmically evaluates regional vulnerability scores and matches available relief supplies with community needs.',
+      'ScholarSync is a full-stack academic resource platform designed to streamline how students discover, organize, and comprehend study materials. Built with a React and Vite frontend backed by Python FastAPI and Supabase PostgreSQL, it lets learners search, preview, bookmark, and download curated resources while leveraging Google Gemini AI for instant, readable resource summaries.',
     problemStatement:
-      'In the critical first 72 hours after natural disasters, rescue and relief efforts frequently suffer from misdirected supply shipments, duplicate deployments, and blind spots in isolated zones.',
+      'Students often spend excessive time sifting through scattered study notes, PDFs, and lecture materials without quick ways to preview relevance or extract concise takeaways before downloading.',
     solutionApproach:
-      'Devised a priority-weighted allocation algorithm balancing reported water/hazard depth, population density, and medical urgency to compute equitable, congestion-aware dispatch queues.',
+      'Combined a responsive React + Vite client with a FastAPI REST backend, Supabase PostgreSQL storage, and Google Gemini AI summarization so students can browse, bookmark, preview, and summarize study materials in one unified platform.',
     keyFeatures: [
-      'Hazard triage scoring combining disaster severity reports and population vulnerability',
-      'Dynamic inventory tracking for drinking water, rations, emergency medicine, and shelter kits',
-      'Volunteer and relief vehicle dispatch scheduler to prevent route congestion in affected sectors',
-      'Architectural blueprint designed for intermittent, low-bandwidth communications',
+      'Discover, explore, preview, bookmark, and download academic study materials',
+      'Google Gemini AI integration generating clear summaries of academic resources',
+      'FastAPI backend endpoints for resource management and AI summarization',
+      'Supabase and PostgreSQL persistence for structured materials and bookmarks',
     ],
-    technologies: ['Conceptual Architecture', 'Data Analytics', 'Python Simulation', 'Matplotlib', 'Algorithm Design'],
+    technologies: [
+      'React',
+      'Vite',
+      'JavaScript',
+      'Python',
+      'FastAPI',
+      'Supabase',
+      'PostgreSQL',
+      'Google Gemini AI',
+    ],
     metrics: [
-      { label: 'Domain', value: 'Humanitarian & Crisis AI' },
-      { label: 'Core Mechanism', value: 'Priority Allocation Algorithm' },
-      { label: 'Status', value: 'Proposed Concept' },
+      { label: 'Architecture', value: 'Full-Stack Web' },
+      { label: 'AI Engine', value: 'Google Gemini AI' },
+      { label: 'Database', value: 'Supabase PostgreSQL' },
     ],
-    githubUrl: 'https://github.com/abirami/ResQNet-Disaster-Management',
-    demoUrl: '#resqnet-demo',
+    githubUrl: 'https://github.com/abiramiprakash2007-cmd/ScholarSync',
+    demoUrl: 'https://scholarsync-frontend-mauve.vercel.app/',
     architectureNotes:
-      'Field SOS Reports → Severity Scoring Algorithm → Central Resource Pool Matching → Optimal Dispatch Route Output',
+      'React & Vite UI → FastAPI Backend API → Supabase PostgreSQL & Storage → Google Gemini AI Summary Generation → Resource Preview & Download',
   },
 ];
 
